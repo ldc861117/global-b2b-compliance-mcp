@@ -1,0 +1,73 @@
+{
+  "actorSpecification": 1,
+  "name": "global-b2b-fx-vat-regulatory-mcp",
+  "title": "Global B2B FX (BCB PTAX), EU VIES VAT & US Federal Register MCP",
+  "description": "Official zero-key B2B compliance intelligence: Brazil Central Bank PTAX exchange rates, European Commission VIES VAT number verification (EU + XI/EL), and US Federal Register tariff, customs & Section 301 filings. Ready for AI Agents, n8n, and MCP.",
+  "seoTitle": "Brazil BCB PTAX FX, EU VIES VAT Check & US Tariff API / MCP",
+  "seoDescription": "Verify EU/XI VAT numbers via official VIES API, fetch Brazil Central Bank PTAX FX rates, and monitor US Federal Register Section 301 tariffs via MCP & API.",
+  "categories": [
+    "MCP_SERVERS",
+    "AUTOMATION",
+    "BUSINESS"
+  ],
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Global B2B Compliance Dataset",
+    "description": "Normalized official BCB PTAX FX rates, EU VIES VAT checks, and US Federal Register regulatory records.",
+    "properties": {
+      "results": {
+        "type": "string",
+        "title": "Compliance & Regulatory Records",
+        "description": "Default dataset containing normalized compliance outputs from official government APIs.",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  },
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Global B2B Compliance Records",
+          "transformation": {
+            "fields": [
+              "record_type",
+              "jurisdiction",
+              "reference_id",
+              "date",
+              "title_or_entity",
+              "status_or_value",
+              "currency",
+              "buy_rate",
+              "sell_rate",
+              "valid",
+              "url"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "record_type": { "label": "Record Type", "format": "text" },
+              "jurisdiction": { "label": "Jurisdiction", "format": "text" },
+              "reference_id": { "label": "Reference / VAT / Doc #", "format": "text" },
+              "date": { "label": "Date", "format": "text" },
+              "title_or_entity": { "label": "Title / Company / Bulletin", "format": "text" },
+              "status_or_value": { "label": "Status / Summary", "format": "text" },
+              "currency": { "label": "Currency", "format": "text" },
+              "buy_rate": { "label": "PTAX Buy", "format": "number" },
+              "sell_rate": { "label": "PTAX Sell", "format": "number" },
+              "valid": { "label": "VAT Valid", "format": "boolean" },
+              "url": { "label": "Official URL", "format": "link" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

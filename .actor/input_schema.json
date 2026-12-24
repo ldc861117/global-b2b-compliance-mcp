@@ -1,0 +1,72 @@
+{
+  "title": "Global B2B FX (BCB PTAX), EU VIES VAT & US Federal Register Input",
+  "description": "Query official zero-key government compliance APIs: Brazil Central Bank PTAX rates, European Commission VIES VAT validation, and US Federal Register tariff/customs notices.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Execution Mode",
+      "type": "string",
+      "description": "Select 'all' to run all enabled sources, or target a single compliance API ('bcb_ptax', 'eu_vies', 'us_federal_register').",
+      "enum": ["all", "bcb_ptax", "eu_vies", "us_federal_register"],
+      "enumTitles": [
+        "All Compliance Sources",
+        "Brazil Central Bank PTAX FX (bcb-ptax-rate)",
+        "EU VIES VAT Validation (eu-vies-vat-check)",
+        "US Federal Register Rules (us-federal-register-rule)"
+      ],
+      "default": "all",
+      "prefill": "all",
+      "editor": "select"
+    },
+    "ptaxCurrency": {
+      "title": "BCB PTAX Currency Code",
+      "type": "string",
+      "description": "ISO currency code for Brazil Central Bank PTAX OData query (e.g., USD, EUR, GBP, JPY).",
+      "default": "USD",
+      "prefill": "USD",
+      "editor": "textfield"
+    },
+    "ptaxStartDate": {
+      "title": "PTAX Start Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional start date in ISO YYYY-MM-DD format. Defaults to 7 days before ptaxEndDate (or today UTC).",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "ptaxEndDate": {
+      "title": "PTAX End Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Optional end date in ISO YYYY-MM-DD format. Defaults to today UTC.",
+      "editor": "textfield",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "vatNumbers": {
+      "title": "EU / XI / EL VAT Numbers",
+      "type": "array",
+      "description": "List of VAT IDs with 2-letter country prefix (e.g., IE6388047V, DE129274202, EL094014201, XI123456789).",
+      "editor": "stringList",
+      "items": { "type": "string" },
+      "default": ["IE6388047V"],
+      "prefill": ["IE6388047V"]
+    },
+    "federalRegisterQuery": {
+      "title": "US Federal Register Search Query",
+      "type": "string",
+      "description": "Keyword query for US Federal Register documents (e.g., 'tariff customs Section 301', 'export controls EAR').",
+      "default": "tariff customs Section 301",
+      "prefill": "tariff customs Section 301",
+      "editor": "textfield"
+    },
+    "maxItems": {
+      "title": "Maximum Items Per Source",
+      "type": "integer",
+      "description": "Maximum records per source (Free-tier Apify runs are capped at 5 items per source).",
+      "default": 25,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 500
+    }
+  },
+  "required": []
+}

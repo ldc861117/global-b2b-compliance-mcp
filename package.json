@@ -1,0 +1,32 @@
+{
+  "name": "global-b2b-compliance-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-key official B2B compliance data service & MCP server: Brazil Central Bank PTAX FX rates, European Commission VIES EU/XI VAT validation, and US Federal Register tariff/customs rules.",
+  "main": "src/main.js",
+  "bin": {
+    "global-b2b-compliance-mcp": "./src/mcp_stdio.js"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "mcp": "node src/mcp_stdio.js",
+    "test": "node --test tests/parser.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "bcb-ptax",
+    "vies-vat",
+    "federal-register",
+    "compliance",
+    "customs",
+    "b2b"
+  ],
+  "license": "MIT"
+}

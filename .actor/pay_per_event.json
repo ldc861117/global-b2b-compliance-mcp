@@ -1,0 +1,17 @@
+{
+  "bcb-ptax-rate": {
+    "eventTitle": "Brazil Central Bank Official PTAX Exchange Rate",
+    "eventDescription": "Charged once per official Banco Central do Brasil PTAX bulletin quote emitted to the dataset ($0.003 per rate = $3.00 per 1,000 quotes), including buy/sell rates, parity, bulletin type, and timestamp.",
+    "eventPriceUsd": 0.003
+  },
+  "eu-vies-vat-check": {
+    "eventTitle": "European Commission VIES VAT Number Verification",
+    "eventDescription": "Charged once per EU/XI/EL VAT verification record emitted via ec.europa.eu VIES REST API ($0.005 per VAT check = $5.00 per 1,000 checks), returning validity status, registered trader name, and address.",
+    "eventPriceUsd": 0.005
+  },
+  "us-federal-register-rule": {
+    "eventTitle": "US Federal Register Regulatory & Tariff Document",
+    "eventDescription": "Charged once per matched US Federal Register document emitted to the dataset ($0.003 per document = $3.00 per 1,000 documents), including document number, agency, abstract, publication date, HTML & PDF links.",
+    "eventPriceUsd": 0.003
+  }
+}
