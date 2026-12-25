@@ -1,25 +1,6 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
-  "name": "global-b2b-compliance-mcp",
-  "description": "Zero-key official B2B compliance MCP server providing Brazil Central Bank PTAX FX rates, European Commission VIES EU/XI VAT validation, and US Federal Register tariff & customs rules.",
-  "author": "Global B2B Compliance Contributors",
-  "license": "MIT",
-  "language": "JavaScript",
-  "runtime": "node",
-  "command": "node",
-  "args": ["src/mcp_stdio.js"],
-  "tools": [
-    {
-      "name": "get_brazil_bcb_ptax",
-      "description": "Fetch official Banco Central do Brasil PTAX FX quotes for a currency and date window."
-    },
-    {
-      "name": "validate_eu_vies_vat",
-      "description": "Validate an EU, Greece (EL), or Northern Ireland (XI) VAT number against the official European Commission VIES REST API."
-    },
-    {
-      "name": "search_us_federal_register",
-      "description": "Search official US Federal Register documents (tariffs, customs, Section 301, export controls, rules, and notices)."
-    }
+  "maintainers": [
+    "ldc861117"
   ]
 }
