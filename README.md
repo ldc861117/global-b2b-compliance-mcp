@@ -83,3 +83,14 @@ Conector oficial sem necessidade de API keys para times fiscais, tesouraria, com
 - **US Federal Register**: Monitoramento de tarifas, regras aduaneiras e investigações Section 301 diretamente da API oficial americana.
 
 Modelo **Pay-Per-Event**: `bcb-ptax-rate` (**US$ 0,003**), `eu-vies-vat-check` (**US$ 0,005**) e `us-federal-register-rule` (**US$ 0,003**), com limite automático de **5 itens por fonte** no plano gratuito.
+
+---
+
+## Try Online & Inspect on Glama
+
+You can view this server on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/ldc861117/global-b2b-compliance-mcp) to:
+
+- Browse all exposed MCP tools, input schemas, and quality scores
+- Test the server online before installing using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![Global B2B Compliance MCP MCP server](https://glama.ai/mcp/servers/ldc861117/global-b2b-compliance-mcp/badges/card.svg)](https://glama.ai/mcp/servers/ldc861117/global-b2b-compliance-mcp)
