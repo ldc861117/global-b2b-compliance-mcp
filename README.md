@@ -94,3 +94,5 @@ You can view this server on the [Glama MCP Server Directory](https://glama.ai/mc
 - Test the server online before installing using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
 [![Global B2B Compliance MCP MCP server](https://glama.ai/mcp/servers/ldc861117/global-b2b-compliance-mcp/badges/card.svg)](https://glama.ai/mcp/servers/ldc861117/global-b2b-compliance-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ldc861117-global-b2b-compliance-mcp-109b4972/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ldc861117-global-b2b-compliance-mcp-109b4972)
+
