@@ -14,7 +14,15 @@ const SERVER_INFO = {
 const TOOLS = [
     {
         name: 'get_brazil_bcb_ptax',
+        title: 'Get Brazil BCB PTAX FX Rates',
         description: 'Fetch official Banco Central do Brasil (BCB) PTAX FX exchange rates via OData.',
+        annotations: {
+            title: 'Get Brazil BCB PTAX FX Rates',
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
         inputSchema: {
             type: 'object',
             properties: {
@@ -41,7 +49,15 @@ const TOOLS = [
     },
     {
         name: 'validate_eu_vies_vat',
+        title: 'Validate EU VIES VAT Number',
         description: 'Validate an EU, Northern Ireland (XI), or Greece (EL) VAT number via the European Commission VIES REST API.',
+        annotations: {
+            title: 'Validate EU VIES VAT Number',
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
         inputSchema: {
             type: 'object',
             properties: {
@@ -55,7 +71,15 @@ const TOOLS = [
     },
     {
         name: 'search_us_federal_register',
+        title: 'Search US Federal Register',
         description: 'Search official US Federal Register documents for tariffs, customs, Section 301, export controls, and rules.',
+        annotations: {
+            title: 'Search US Federal Register',
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
         inputSchema: {
             type: 'object',
             properties: {

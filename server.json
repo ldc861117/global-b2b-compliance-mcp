@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ldc861117/global-b2b-compliance-mcp",
+  "title": "Global B2B Compliance MCP",
+  "description": "Brazil BCB PTAX FX, EU VIES VAT validation, and US Federal Register tariff/customs MCP server.",
+  "version": "1.0.0",
+  "websiteUrl": "https://amazon-vat.metamirror.club/b2b-vat-ptax-api-mcp.html",
+  "repository": {
+    "url": "https://github.com/ldc861117/global-b2b-compliance-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/ldc861117/global-b2b-compliance-mcp/main/assets/logo-400x400.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
+    }
+  ]
+}
