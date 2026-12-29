@@ -58,6 +58,14 @@ Tools exposed by `src/mcp_stdio.js`:
 - **Indeterminate State on Member-State Outages**: Transient VIES failures (`MS_UNAVAILABLE`, `MS_MAX_CONCURRENT_REQ`, `TIMEOUT`, `SERVICE_UNAVAILABLE`) return `valid: null` and `validation_state: "INDETERMINATE"` (`retryable: true`) instead of falsely marking a customer VAT ID `INVALID`, and are **excluded from `eu-vies-vat-check` PPE charges**.
 - **Real-Time Pass-Through Only**: This service acts solely as an on-demand pass-through client to the official European Commission VIES REST API with zero database caching, bulk harvesting, or commercial resale of VIES datasets. Users must comply with the official European Commission VIES disclaimer for B2B tax compliance verification.
 
+### Pre-Checkout Synchronous VIES Check & `requestIdentifier` Evidence Capture
+
+Billing checkouts (such as Stripe Tax) often validate only the `eu_vat` format synchronously at checkout—applying `0%` reverse-charge immediately and running VIES asynchronously after payment via `customer.tax_id.updated` (which does not fire on guest checkouts, does not re-check on renewals, and does not expose the VIES `requestIdentifier` audit token).
+
+To close that gap without modifying your billing engine, call `validate_eu_vies_vat` synchronously **before `checkout.session.completed` or final invoice issuance**:
+1. **Enforce 3-state gating**: only apply reverse-charge when `validation_state === "VALID"`; hold or charge standard VAT on `INVALID` and retry/hold on `INDETERMINATE` (`MS_UNAVAILABLE` / `MS_MAX_CONCURRENT_REQ`).
+2. **Capture audit evidence**: persist the returned VIES `requestIdentifier` and company name/address payload alongside the checkout/invoice metadata for EU/HMRC VAT audits.
+
 ## n8n Workflow Template
 
 Import [`integrations/n8n_b2b_vat_fx_compliance_template.json`](./integrations/n8n_b2b_vat_fx_compliance_template.json) directly into **n8n** to run BCB PTAX, EU VIES VAT, and Apify Actor compliance checks on schedule or webhook.
