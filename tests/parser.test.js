@@ -221,10 +221,12 @@ test('Actor manifests, PPE config, glama.json, n8n template, and main.js contrac
     const inputJson = JSON.parse(fs.readFileSync(path.join(ACTOR_ROOT, '.actor', 'input_schema.json'), 'utf8'));
     const pkgJson = JSON.parse(fs.readFileSync(path.join(ACTOR_ROOT, 'package.json'), 'utf8'));
     const glamaJson = JSON.parse(fs.readFileSync(path.join(ACTOR_ROOT, 'glama.json'), 'utf8'));
+    const serverJson = JSON.parse(fs.readFileSync(path.join(ACTOR_ROOT, 'server.json'), 'utf8'));
     const n8nJson = JSON.parse(
         fs.readFileSync(path.join(ACTOR_ROOT, 'integrations', 'n8n_b2b_vat_fx_compliance_template.json'), 'utf8'),
     );
     const mainSource = fs.readFileSync(path.join(ACTOR_ROOT, 'src', 'main.js'), 'utf8');
+    const mcpStdioSource = fs.readFileSync(path.join(ACTOR_ROOT, 'src', 'mcp_stdio.js'), 'utf8');
 
     assert.equal(actorJson.actorSpecification, 1);
     assert.equal(actorJson.name, 'global-b2b-fx-vat-regulatory-mcp');
@@ -246,7 +248,45 @@ test('Actor manifests, PPE config, glama.json, n8n template, and main.js contrac
     assert.equal(pkgJson.dependencies.apify, '^3.2.6');
     assert.equal(pkgJson.bin['global-b2b-compliance-mcp'], './src/mcp_stdio.js');
 
-    assert.equal(glamaJson.tools.length, 3);
+    assert.equal(glamaJson.$schema, 'https://glama.ai/mcp/schemas/server.json');
+    assert.ok(Array.isArray(glamaJson.maintainers) && glamaJson.maintainers.includes('ldc861117'));
+
+    assert.equal(
+        serverJson.$schema,
+        'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+    );
+    assert.equal(serverJson.name, 'io.github.ldc861117/global-b2b-compliance-mcp');
+    assert.equal(serverJson.title, 'Global B2B Compliance MCP');
+    assert.equal(serverJson.version, pkgJson.version);
+    assert.ok(
+        typeof serverJson.description === 'string'
+        && serverJson.description.length > 0
+        && serverJson.description.length <= 100,
+    );
+    assert.equal(serverJson.repository?.url, 'https://github.com/ldc861117/global-b2b-compliance-mcp');
+    assert.equal(serverJson.repository?.source, 'github');
+    assert.equal(serverJson.packages, undefined);
+
+    const expectedTools = [
+        { name: 'get_brazil_bcb_ptax', title: 'Get Brazil BCB PTAX FX Rates' },
+        { name: 'validate_eu_vies_vat', title: 'Validate EU VIES VAT Number' },
+        { name: 'search_us_federal_register', title: 'Search US Federal Register' },
+    ];
+    for (const { name, title } of expectedTools) {
+        const escapedTitle = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        assert.match(
+            mcpStdioSource,
+            new RegExp(
+                `name:\\s*'${name}'[\\s\\S]*?title:\\s*'${escapedTitle}'[\\s\\S]*?annotations:\\s*\\{[\\s\\S]*?title:\\s*'${escapedTitle}'[\\s\\S]*?readOnlyHint:\\s*true[\\s\\S]*?destructiveHint:\\s*false[\\s\\S]*?idempotentHint:\\s*true[\\s\\S]*?openWorldHint:\\s*true`,
+            ),
+        );
+    }
+    assert.equal((mcpStdioSource.match(/\bannotations:\s*\{/g) || []).length, 3);
+    assert.equal((mcpStdioSource.match(/\breadOnlyHint:\s*true\b/g) || []).length, 3);
+    assert.equal((mcpStdioSource.match(/\bdestructiveHint:\s*false\b/g) || []).length, 3);
+    assert.equal((mcpStdioSource.match(/\bidempotentHint:\s*true\b/g) || []).length, 3);
+    assert.equal((mcpStdioSource.match(/\bopenWorldHint:\s*true\b/g) || []).length, 3);
+
     assert.ok(Array.isArray(n8nJson.nodes) && n8nJson.nodes.length >= 3);
 
     const smitheryYaml = fs.readFileSync(path.join(ACTOR_ROOT, 'smithery.yaml'), 'utf8');
