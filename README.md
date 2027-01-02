@@ -2,6 +2,16 @@
 
 Zero-key official government compliance data service for **AI Agents, ERP/Treasury pipelines, Customs & Tax teams, and n8n workflows**:
 
+> **Quick Start — Choose Your Execution Path**
+> - **Hosted Cloud API & n8n Endpoint (Apify PPE — Zero Setup)**: [**Run on Apify Store →**](https://apify.com/andy_lyu/global-b2b-fx-vat-regulatory-mcp?utm_source=github&utm_medium=readme&utm_campaign=p04) · [**Open Apify Console →**](https://console.apify.com/actors/D38qmpKHwbjgfkySR?utm_source=github&utm_medium=readme&utm_campaign=p04) · [**Web Docs & Hub →**](https://amazon-vat.metamirror.club/b2b-vat-ptax-api-mcp.html?utm_source=github&utm_medium=readme&utm_campaign=p04) · `$0.003`–`$0.005`/record (VIES `INDETERMINATE` outages excluded; free trial capped at `5` items/source).
+> - **Free Local Stdio MCP (MIT)**: `node src/mcp_stdio.js` for single-machine IDE testing (Claude Desktop, Cursor, Cline) — requires local Node 20+ runtime.
+
+| Dimension | Free Local Stdio (`MIT`) | Hosted Apify Cloud PPE (`apify.com`) |
+| --- | --- | --- |
+| **Setup & Runtime** | Local Node 20+ process (`node src/mcp_stdio.js`) | Zero-install 24/7 cloud HTTPS/MCP endpoint (`mcp.apify.com`) |
+| **Best For** | Local IDE / CLI prototyping | Production n8n (`#26394`), ERP/Treasury & scheduled pipelines |
+| **Volume & Billing** | Unlimited local runs | `5` free items/source trial; pay-per-success (`$0.003`–`$0.005`/record) |
+
 1. **Brazil Central Bank (BCB) PTAX OData API** — Official `CotacaoMoedaPeriodo` buy/sell/parity FX bulletins (`USD`, `EUR`, `GBP`, `JPY`, etc.) directly from `olinda.bcb.gov.br`.
 2. **European Commission VIES VAT Validation REST API** — Live EU / Northern Ireland (`XI`) / Greece (`EL`) VAT verification (`ec.europa.eu/taxation_customs/vies/rest-api`) with automatic transient throttle retries (`MS_MAX_CONCURRENT_REQ`).
 3. **US Federal Register API v1** — Official tariff, customs, Section 301, export control, and agency rulemaking notices (`federalregister.gov/api/v1/documents.json`).
